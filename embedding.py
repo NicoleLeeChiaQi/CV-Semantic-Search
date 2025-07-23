@@ -16,8 +16,8 @@ QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 embedding_model = SentenceTransformer("all-mpnet-base-v2")
 qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 
-def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str):
-    collection_name = f"cv_chunks_{cv_title}"  # or use sanitized cv_title
+def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, structured_data: Dict):
+    collection_name = f"cv_chunks_{cv_title}"
 
     # Check if collection already exists
     existing_collections = qdrant.get_collections().collections
@@ -29,51 +29,40 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str):
             vectors_config=VectorParams(size=768, distance=Distance.COSINE)
         )
 
-
     texts = []
     metadata = []
 
-    # Current upload timestamp
     timestamp = datetime.utcnow().isoformat()
 
     for chunk in cv_chunks:
-        # Extract text for embedding
+        # Extract text
         if "text" in chunk:
             text = chunk["text"]
         elif "responsibilities" in chunk:
             text = " ".join(chunk["responsibilities"])
         else:
-            continue  # Skip chunks with no text
+            continue
 
-        # Build metadata per chunk
+        # 🔁 Build enriched metadata for this chunk
         meta = {
             "cv_id": cv_id,
             "cv_title": cv_title,
             "timestamp": timestamp,
             "section": chunk.get("section"),
-            "text": text
+            "text": text,
+
+            # Profile data (grab from structured_data)
+            "name": structured_data.get("name", ""),
+            "job_title": structured_data.get("title", ""),
+            "email": structured_data.get("email", ""),
+            "linkedin": structured_data.get("linkedin", ""),
+            "phone_number": structured_data.get("phone_number", ""),
+            "summary": structured_data.get("summary", "")
         }
 
-        # Add optional metadata fields if present
+        # Optional section-specific fields
         for field in ["role", "company", "start_date", "end_date", "degree", "school", "date"]:
             if field in chunk:
                 meta[field] = chunk[field]
 
-        texts.append(text)
-        metadata.append(meta)
-
-    # Encode all chunk texts
-    vectors = embedding_model.encode(texts).tolist()
-
-    # Upload chunks with vector embeddings and metadata
-    qdrant.upsert(
-        collection_name=collection_name,
-        points=[
-            {
-                "id": str(uuid4()),
-                "vector": vec,
-                "payload": meta
-            }
-            for vec, meta in zip(vectors, metadata)
-        ]
-    )
+        texts.a

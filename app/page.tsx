@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -26,6 +26,22 @@ export default function CVSemanticSearch() {
   const [searchQuery, setSearchQuery] = useState("")
   const [searchResults, setSearchResults] = useState<SearchResult[]>([])
   const [isSearching, setIsSearching] = useState(false)
+  
+  useEffect(() => {
+  const fetchCVs = async () => {
+    try {
+      const res = await fetch("http://localhost:8000/get_all_cvs")
+      const data = await res.json()
+      setSearchResults(data)
+    } catch (err) {
+      console.error("Error fetching CVs:", err)
+    }
+  }
+
+  fetchCVs()
+}, [])
+
+  
 
 const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
   const file = event.target.files?.[0];
@@ -158,12 +174,12 @@ const handleSearch = async () => {
               <div className="space-y-4">
                 <h2 className="text-2xl font-semibold text-slate-900">Search Results ({searchResults.length})</h2>
                 {searchResults.map((candidate) => (
-                  <Card key={candidate.id} className="hover:shadow-lg transition-shadow">
+                  <Card key={candidate.cv_id} className="hover:shadow-lg transition-shadow">
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarImage src={candidate.avatar || "/placeholder.svg"} alt={candidate.name} />
+                            <AvatarImage src="/placeholder.svg" alt={candidate.name} />
                             <AvatarFallback>
                               {candidate.name
                                 .split(" ")
@@ -173,43 +189,50 @@ const handleSearch = async () => {
                           </Avatar>
                           <div>
                             <h3 className="text-xl font-semibold text-slate-900">{candidate.name}</h3>
-                            <p className="text-slate-600">{candidate.title}</p>
-                            <div className="flex items-center gap-4 text-sm text-slate-500 mt-1">
-                              <span className="flex items-center gap-1">
-                                <MapPin className="h-3 w-3" />
-                                {candidate.location}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Calendar className="h-3 w-3" />
-                                {candidate.experience}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1 bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm">
-                            <Star className="h-3 w-3 fill-current" />
-                            {candidate.matchScore}% match
+                            <p className="text-sm text-slate-600">{candidate.title ?? "No title listed"}</p>
+                            <p className="text-sm text-slate-500">{candidate.location ?? "Location not available"}</p>
                           </div>
                         </div>
                       </div>
 
-                      <p className="text-slate-600 mb-4">{candidate.summary}</p>
+                      {candidate.summary && (
+                        <p className="text-sm text-slate-700 mb-4">
+                          {candidate.summary.length > 160
+                            ? candidate.summary.slice(0, 160) + "..."
+                            : candidate.summary}
+                        </p>
+                      )}
 
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {candidate.skills.map((skill) => (
-                          <Badge key={skill} variant="secondary">
-                            {skill}
-                          </Badge>
-                        ))}
-                      </div>
+                      {candidate.skills && candidate.skills.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {candidate.skills.map((skill: string, index: number) => (
+                            <span
+                              key={index}
+                              className="px-2 py-1 text-xs bg-slate-100 text-slate-800 rounded-full"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       <div className="flex gap-2">
-                        <Button size="sm" className="flex items-center gap-1">
+                        <Button
+                          size="sm"
+                          className="flex items-center gap-1"
+                          onClick={() => (window.location.href = `/profile/${candidate.cv_id}`)}
+                        >
                           <Eye className="h-3 w-3" />
                           View Profile
                         </Button>
-                        <Button size="sm" variant="outline" className="flex items-center gap-1 bg-transparent">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="flex items-center gap-1 bg-transparent"
+                          onClick={() =>
+                            window.open(`http://localhost:8000/download_cv/${candidate.cv_id}`, '_blank')
+                          }
+                        >
                           <Download className="h-3 w-3" />
                           Download CV
                         </Button>
