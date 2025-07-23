@@ -56,32 +56,41 @@ def match_job_description(request: JDRequest):
     jd_chunks = keyword_chunk({"profile_summary": request.job_description}, cv_id="query")
     jd_embeddings = [(chunk["section"], EMBED_MODEL.encode(chunk["text"])) for chunk in jd_chunks]
 
-    # Step 2: Qdrant similarity search
+    # Step 2: Get all CV collections starting with 'cv_chunks_'
+    existing_collections = qdrant.get_collections().collections
+    cv_collections = [c.name for c in existing_collections if c.name.startswith("cv_chunks_")]
+
+    if not cv_collections:
+        raise HTTPException(status_code=404, detail="No CV collections found in Qdrant")
+
     matches_by_cv = {}
-    for section, jd_vector in jd_embeddings:
-        search_results = qdrant.search(
-            collection_name=COLLECTION_NAME,
-            query_vector=jd_vector,
-            limit=50,
-            with_payload=True
-        )
-        for result in search_results:
-            payload = result.payload
-            sim = result.score
-            cv_id = payload["cv_id"]
-            if cv_id not in matches_by_cv:
-                matches_by_cv[cv_id] = []
-            matches_by_cv[cv_id].append({
-                "similarity": sim,
-                "section": payload["section"],
-                "text": payload.get("text", ""),
-                "role": payload.get("role"),
-                "company": payload.get("company")
-            })
+
+    # Step 3: Search each collection and aggregate results
+    for collection_name in cv_collections:
+        for section, jd_vector in jd_embeddings:
+            search_results = qdrant.search(
+                collection_name=collection_name,
+                query_vector=jd_vector,
+                limit=50,
+                with_payload=True
+            )
+            for result in search_results:
+                payload = result.payload
+                sim = result.score
+                cv_id = payload.get("cv_id", collection_name.replace("cv_chunks_", "unknown_cv_"))
+                if cv_id not in matches_by_cv:
+                    matches_by_cv[cv_id] = []
+                matches_by_cv[cv_id].append({
+                    "similarity": sim,
+                    "section": payload["section"],
+                    "text": payload.get("text", ""),
+                    "role": payload.get("role"),
+                    "company": payload.get("company")
+                })
 
     print(f"Total CVs matched: {len(matches_by_cv)}")
 
-    # Step 3: Score each CV
+    # Step 4: Score each CV (same as your original)
     results = []
     for cv_id, matches in matches_by_cv.items():
         section_scores = {}
@@ -93,41 +102,33 @@ def match_job_description(request: JDRequest):
             section = m["section"]
             sim = m["similarity"]
 
-            # Weighted score accumulation
             section_scores.setdefault(section, 0)
             section_counts.setdefault(section, 0)
             section_scores[section] += sim
             section_counts[section] += 1
 
-            # Coverage: count chunks that meet thresholds
             if sim >= SECTION_THRESHOLDS.get(section, 0.7):
                 section_coverage[section] = section_coverage.get(section, 0) + 1
 
-            # Track extra skills
             if section == "skills" and sim >= SECTION_THRESHOLDS["skills"]:
                 matched_skills.add(m["text"].lower())
 
-        # --- Weighted Score ---
         weighted_score = 0
         for section, total_sim in section_scores.items():
             avg = total_sim / section_counts[section]
             weight = SECTION_WEIGHTS.get(section, 0)
             weighted_score += avg * weight
 
-        # --- Coverage Score ---
         total_jd_chunks = len(jd_chunks)
         good_matches = sum(1 for s in section_coverage.values() if s > 0)
         coverage_score = good_matches / total_jd_chunks if total_jd_chunks else 0
 
-        # --- Extra Skill Score ---
         required = set(s.lower() for s in request.required_skills)
         extra_skills = matched_skills - required
         extra_skill_score = len(extra_skills)
 
-        # --- Final Score ---
         final_score = weighted_score * (1 + P * coverage_score) + B * extra_skill_score
 
-        # === 🔍 DEBUG LOG ===
         print(f"\nCV ID: {cv_id}")
         for section in SECTION_WEIGHTS:
             score = section_scores.get(section, 0)
@@ -138,7 +139,6 @@ def match_job_description(request: JDRequest):
         print(f"  extra_skill_score: {extra_skill_score}")
         print(f"  final_score: {final_score:.4f}")
 
-        # Append results
         results.append({
             "cv_id": cv_id,
             "weighted_score": round(weighted_score, 4),
@@ -147,6 +147,5 @@ def match_job_description(request: JDRequest):
             "final_score": round(final_score, 4)
         })
 
-    # Step 4: Return Top CVs
     results.sort(key=lambda r: r["final_score"], reverse=True)
     return results[:15]

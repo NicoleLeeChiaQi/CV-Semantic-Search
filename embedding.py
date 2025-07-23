@@ -1,6 +1,7 @@
 import os
 from uuid import uuid4
 from typing import List, Dict
+from datetime import datetime
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams, Distance
@@ -11,25 +12,32 @@ load_dotenv()
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 
-# Initialize embedding model and Qdrant client
+# Initialize model and client
 embedding_model = SentenceTransformer("all-mpnet-base-v2")
 qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 
-COLLECTION_NAME = "cv_chunks"
+def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str):
+    collection_name = f"cv_chunks_{cv_title}"  # or use sanitized cv_title
 
-# Create or reset the collection (adjust or disable for production use)
-qdrant.recreate_collection(
-    collection_name=COLLECTION_NAME,
-    vectors_config=VectorParams(size=768, distance=Distance.COSINE)
-)
+    # Check if collection already exists
+    existing_collections = qdrant.get_collections().collections
+    collection_names = [c.name for c in existing_collections]
 
-# Upload function
-def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str):
+    if collection_name not in collection_names:
+        qdrant.create_collection(
+            collection_name=collection_name,
+            vectors_config=VectorParams(size=768, distance=Distance.COSINE)
+        )
+
+
     texts = []
     metadata = []
 
+    # Current upload timestamp
+    timestamp = datetime.utcnow().isoformat()
+
     for chunk in cv_chunks:
-        # Extract embedding text
+        # Extract text for embedding
         if "text" in chunk:
             text = chunk["text"]
         elif "responsibilities" in chunk:
@@ -37,14 +45,16 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str):
         else:
             continue  # Skip chunks with no text
 
-        # Build metadata
+        # Build metadata per chunk
         meta = {
             "cv_id": cv_id,
+            "cv_title": cv_title,
+            "timestamp": timestamp,
             "section": chunk.get("section"),
-            "text": text  # ✅ Include text in the payload explicitly
+            "text": text
         }
 
-        # Add any optional fields for filtering or metadata inspection
+        # Add optional metadata fields if present
         for field in ["role", "company", "start_date", "end_date", "degree", "school", "date"]:
             if field in chunk:
                 meta[field] = chunk[field]
@@ -52,13 +62,12 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str):
         texts.append(text)
         metadata.append(meta)
 
-
-    # Generate embeddings
+    # Encode all chunk texts
     vectors = embedding_model.encode(texts).tolist()
 
-    # Upload to Qdrant
+    # Upload chunks with vector embeddings and metadata
     qdrant.upsert(
-        collection_name=COLLECTION_NAME,
+        collection_name=collection_name,
         points=[
             {
                 "id": str(uuid4()),
