@@ -13,7 +13,6 @@ load_dotenv()
 # === Config ===
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
-COLLECTION_NAME = "cv_chunks"
 EMBED_MODEL = SentenceTransformer("all-mpnet-base-v2")
 
 # === Init Qdrant ===
@@ -28,10 +27,10 @@ SECTION_WEIGHTS = {
     "projects": 0.25
 }
 SECTION_THRESHOLDS = {
-    "experience": 0.1,
-    "skills": 0.1,
-    "education": 0.1,
-    "projects": 0.1
+    "experience": 0.7,
+    "skills": 0.85,
+    "education": 0.6,
+    "projects": 0.7
 }
 P = 0.4
 B = 0.1
@@ -41,7 +40,7 @@ class JDRequest(BaseModel):
     job_description: str
     required_skills: List[str] = []
 
-# === Similarity Helper ===
+# === Cosine Similarity Helper ===
 def cosine_similarity(a, b):
     a = np.array(a)
     b = np.array(b)
@@ -50,22 +49,23 @@ def cosine_similarity(a, b):
 # === Main Query Endpoint ===
 @router.post("/query_match")
 def match_job_description(request: JDRequest):
-    print("STARTED /query_match ✅")
+    print("🚀 STARTED /query_match")
+    print("Job description:", request.job_description)
+    print("Required skills:", request.required_skills)
 
-    # Step 1: Chunk and embed the JD
+    # Step 1: Chunk + Embed the JD
     jd_chunks = keyword_chunk({"profile_summary": request.job_description}, cv_id="query")
     jd_embeddings = [(chunk["section"], EMBED_MODEL.encode(chunk["text"])) for chunk in jd_chunks]
 
-    # Step 2: Get all CV collections starting with 'cv_chunks_'
-    existing_collections = qdrant.get_collections().collections
-    cv_collections = [c.name for c in existing_collections if c.name.startswith("cv_chunks_")]
-
+    # Step 2: Loop over all CV collections
+    collections = qdrant.get_collections().collections
+    cv_collections = [c.name for c in collections if c.name.startswith("cv_chunks_")]
     if not cv_collections:
-        raise HTTPException(status_code=404, detail="No CV collections found in Qdrant")
+        raise HTTPException(status_code=404, detail="No CV collections found.")
 
     matches_by_cv = {}
 
-    # Step 3: Search each collection and aggregate results
+    # Step 3: Query each CV collection
     for collection_name in cv_collections:
         for section, jd_vector in jd_embeddings:
             search_results = qdrant.search(
@@ -77,22 +77,26 @@ def match_job_description(request: JDRequest):
             for result in search_results:
                 payload = result.payload
                 sim = result.score
-                cv_id = payload.get("cv_id", collection_name.replace("cv_chunks_", "unknown_cv_"))
-                if cv_id not in matches_by_cv:
-                    matches_by_cv[cv_id] = []
-                matches_by_cv[cv_id].append({
+                cv_id = payload.get("cv_id", collection_name.replace("cv_chunks_", "unknown"))
+                cv_title = payload.get("cv_title", collection_name.replace("cv_chunks_", "unknown"))
+
+                key = (cv_id, cv_title)
+                if key not in matches_by_cv:
+                    matches_by_cv[key] = []
+
+                matches_by_cv[key].append({
                     "similarity": sim,
-                    "section": payload["section"],
+                    "section": payload.get("section", ""),
                     "text": payload.get("text", ""),
                     "role": payload.get("role"),
                     "company": payload.get("company")
                 })
 
-    print(f"Total CVs matched: {len(matches_by_cv)}")
+    print(f"✅ Total CVs matched: {len(matches_by_cv)}")
 
-    # Step 4: Score each CV (same as your original)
+    # Step 4: Score each CV
     results = []
-    for cv_id, matches in matches_by_cv.items():
+    for (cv_id, cv_title), matches in matches_by_cv.items():
         section_scores = {}
         section_counts = {}
         section_coverage = {}
@@ -129,23 +133,26 @@ def match_job_description(request: JDRequest):
 
         final_score = weighted_score * (1 + P * coverage_score) + B * extra_skill_score
 
-        print(f"\nCV ID: {cv_id}")
+        # 👇 DEBUG PRINT
+        print(f"\n🧠 CV: {cv_title} ({cv_id})")
         for section in SECTION_WEIGHTS:
             score = section_scores.get(section, 0)
             threshold = SECTION_THRESHOLDS.get(section, 0)
             status = "✅" if score >= threshold else "❌"
-            print(f"  {section}_score: {score:.2f} ({status} ≥ threshold {threshold})")
+            print(f"  {section}_score: {score:.2f} ({status} ≥ {threshold})")
         print(f"  coverage_score: {coverage_score:.2f}")
         print(f"  extra_skill_score: {extra_skill_score}")
         print(f"  final_score: {final_score:.4f}")
 
         results.append({
             "cv_id": cv_id,
+            "cv_title": cv_title,
             "weighted_score": round(weighted_score, 4),
             "coverage_score": round(coverage_score, 4),
             "extra_skill_score": extra_skill_score,
             "final_score": round(final_score, 4)
         })
 
+    # Sort and return top matches
     results.sort(key=lambda r: r["final_score"], reverse=True)
     return results[:15]
