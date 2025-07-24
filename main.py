@@ -72,29 +72,70 @@ async def parse_cv(file: UploadFile = File(...)):
 
         # === Prompt Gemini ===
         prompt = f"""
-You are an expert CV parser. Given the following CV text, extract the following fields:
+You are an expert CV parser. Given the following CV text, extract the following fields in structured JSON format:
 
-- name (full name)
-- email
-- phone
-- linkedin (URL if present)
-- job_title (most recent or current)
-- summary (2-3 sentence professional summary)
+- name: full name (string)
+- email: contact email (string)
+- phone: contact number (string)
+- linkedin: LinkedIn profile URL (string or null if not found)
+- job_title: current or most recent job title (string)
+- profile_summary: a 2–3 sentence professional summary (string)
 
-Respond **only in JSON format** like this:
+- education: a list of objects, each with:
+  - degree (string)
+  - school (string)
+  - date (string: year or range)
+
+- experience: a list of objects, each with:
+  - role (string)
+  - company (string)
+  - start_date (string)
+  - end_date (string or "Present")
+  - responsibilities: a list of short bullet points or sentences (list of strings)
+
+- skills: a flat list of strings only (e.g., ["Python", "Teamwork", "Excel"]). 
+  Do not return dictionaries, objects, or nested lists.
+
+Respond **only** in valid JSON format. Do not include any extra commentary or explanation. 
+The structure **must exactly match** this format:
+
 {{
   "name": "John Doe",
-  "email": "john.doe@example.com",
+  "email": "john@example.com",
   "phone": "+1234567890",
   "linkedin": "https://linkedin.com/in/johndoe",
   "job_title": "Senior Software Engineer",
-  "summary": "John is a highly experienced software engineer with expertise in full-stack development. He has worked on multiple high-impact projects and is passionate about clean code."
+  "profile_summary": "John is a highly skilled engineer with 8 years of experience...",
+  "education": [
+    {{
+      "degree": "BSc Computer Science",
+      "school": "MIT",
+      "date": "2015–2019"
+    }}
+  ],
+  "experience": [
+    {{
+      "role": "Senior Software Engineer",
+      "company": "Google",
+      "start_date": "Jan 2020",
+      "end_date": "Present",
+      "responsibilities": [
+        "Led development of scalable APIs.",
+        "Managed a team of 5 engineers."
+      ]
+    }}
+  ],
+  "skills": [
+    "Python", "Django", "React", "Leadership"
+  ]
 }}
+
 Resume:
 \"\"\"
 {cleaned_text}
 \"\"\"
 """
+
         model = genai.GenerativeModel("models/gemini-1.5-flash")
         response = model.generate_content(prompt)
         raw_response = response.text.strip()

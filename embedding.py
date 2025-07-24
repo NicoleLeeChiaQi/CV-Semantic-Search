@@ -4,7 +4,7 @@ from typing import List, Dict
 from datetime import datetime
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
-from qdrant_client.models import VectorParams, Distance
+from qdrant_client.models import VectorParams, Distance, PointStruct  # ✅ Include PointStruct
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -31,6 +31,7 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
 
     texts = []
     metadata = []
+    ids = []
 
     timestamp = datetime.utcnow().isoformat()
 
@@ -41,6 +42,10 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
         elif "responsibilities" in chunk:
             text = " ".join(chunk["responsibilities"])
         else:
+            continue
+
+        # Skip empty or whitespace-only chunks
+        if not text.strip():
             continue
 
         # 🔁 Build enriched metadata for this chunk
@@ -65,4 +70,28 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
             if field in chunk:
                 meta[field] = chunk[field]
 
-        texts.a
+        texts.append(text)
+        metadata.append(meta)
+        ids.append(str(uuid4()))  # ✅ Generate unique ID for each chunk
+
+    if not texts:
+        print("⚠️ No valid text chunks found to embed.")
+        return
+
+    # ✅ Generate embeddings
+    print(f"🔢 Embedding {len(texts)} chunks...")
+    embeddings = embedding_model.encode(texts, show_progress_bar=True)
+    print(f"✅ Done embedding.")
+
+    # ✅ Upload to Qdrant
+    points = [
+        PointStruct(id=id_, vector=vector, payload=meta)
+        for id_, vector, meta in zip(ids, embeddings, metadata)
+    ]
+
+    if points:
+        qdrant.upsert(collection_name=collection_name, points=points)
+        print(f"🚀 Uploaded {len(points)} chunks to Qdrant collection '{collection_name}'.")
+    else:
+        print("⚠️ No points to upload to Qdrant.")
+
