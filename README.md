@@ -7,5 +7,5 @@ QDRANT_URL=https://6ccc2097-fa8c-41d1-8e36-b8e4f1b09c59.europe-west3-0.gcp.cloud
 ## Accessing SQLite DB
 ## Run these command one by one
 sqlite3 cv_metadata.db
-/nSELECT COUNT(*) FROM cv_metadata; # -- see how many rows of data stored
-/nSELECT * FROM cv_metadata LIMIT 5; # -- see all the data rows stored
+SELECT COUNT(*) FROM cv_metadata; # -- see how many rows of data stored
+SELECT * FROM cv_metadata LIMIT 5; # -- see all the data rows stored
