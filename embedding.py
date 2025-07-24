@@ -1,11 +1,13 @@
+# backend/embedding.py
 import os
 from uuid import uuid4
 from typing import List, Dict
 from datetime import datetime
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
-from qdrant_client.models import VectorParams, Distance, PointStruct  # ✅ Include PointStruct
+from qdrant_client.models import VectorParams, Distance, PointStruct
 from dotenv import load_dotenv
+from db import conn  # ✅ Import SQLite connection
 
 # Load environment variables
 load_dotenv()
@@ -17,6 +19,7 @@ embedding_model = SentenceTransformer("all-mpnet-base-v2")
 qdrant = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
 
 def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, structured_data: Dict):
+    cursor = conn.cursor()
     collection_name = f"cv_chunks_{cv_title}"
 
     # Check if collection already exists
@@ -44,19 +47,16 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
         else:
             continue
 
-        # Skip empty or whitespace-only chunks
         if not text.strip():
             continue
 
-        # 🔁 Build enriched metadata for this chunk
+        # Metadata
         meta = {
             "cv_id": cv_id,
             "cv_title": cv_title,
             "timestamp": timestamp,
             "section": chunk.get("section"),
             "text": text,
-
-            # Profile data (grab from structured_data)
             "name": structured_data.get("name", ""),
             "job_title": structured_data.get("title", ""),
             "email": structured_data.get("email", ""),
@@ -65,33 +65,48 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
             "summary": structured_data.get("summary", "")
         }
 
-        # Optional section-specific fields
         for field in ["role", "company", "start_date", "end_date", "degree", "school", "date"]:
             if field in chunk:
                 meta[field] = chunk[field]
 
         texts.append(text)
         metadata.append(meta)
-        ids.append(str(uuid4()))  # ✅ Generate unique ID for each chunk
+        ids.append(str(uuid4()))
 
     if not texts:
         print("⚠️ No valid text chunks found to embed.")
         return
 
-    # ✅ Generate embeddings
+    # Embedding
     print(f"🔢 Embedding {len(texts)} chunks...")
     embeddings = embedding_model.encode(texts, show_progress_bar=True)
     print(f"✅ Done embedding.")
 
-    # ✅ Upload to Qdrant
     points = [
         PointStruct(id=id_, vector=vector, payload=meta)
         for id_, vector, meta in zip(ids, embeddings, metadata)
     ]
 
-    if points:
+    try:
         qdrant.upsert(collection_name=collection_name, points=points)
         print(f"🚀 Uploaded {len(points)} chunks to Qdrant collection '{collection_name}'.")
-    else:
-        print("⚠️ No points to upload to Qdrant.")
 
+        # ✅ Insert into SQLite ONLY AFTER SUCCESS
+        cursor.execute("""
+            INSERT INTO cv_metadata (cv_id, name, title, email, phone, linkedin, summary)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (
+            cv_id,
+            structured_data.get("name", ""),
+            structured_data.get("title", ""),
+            structured_data.get("email", ""),
+            structured_data.get("phone_number", ""),
+            structured_data.get("linkedin", ""),
+            structured_data.get("summary", "")
+        ))
+        conn.commit()
+        print(f"💾 Metadata inserted for CV ID '{cv_id}' into SQLite.")
+    
+    except Exception as e:
+        print(f"❌ Failed to upload or insert metadata. Error: {e}")
+        raise e
