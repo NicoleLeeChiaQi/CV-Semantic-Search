@@ -102,7 +102,7 @@ The structure **must exactly match** this format:
 {{
   "name": "John Doe",
   "email": "john@example.com",
-  "phone": "+1234567890",
+  "phone_number": "+1234567890",
   "linkedin": "https://linkedin.com/in/johndoe",
   "job_title": "Senior Software Engineer",
   "profile_summary": "John is a highly skilled engineer with 8 years of experience...",
@@ -149,23 +149,6 @@ Resume:
         cv_id = str(uuid.uuid4())
         cv_title = os.path.splitext(file.filename)[0]
 
-        # Save metadata into SQLite
-        cursor = conn.cursor()
-        cursor.execute("""
-            INSERT OR REPLACE INTO cv_metadata (cv_title, cv_id, name, title, email, phone, linkedin, summary)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            cv_title,
-            cv_id,
-            structured_data.get("name"),
-            structured_data.get("title"),
-            structured_data.get("email"),
-            structured_data.get("phone_number"),
-            structured_data.get("linkedin"),
-            structured_data.get("summary") or structured_data.get("profile_summary")
-        ))
-        conn.commit()
-
         # === Chunking + Qdrant ===
         chunks = keyword_chunk(structured_data, cv_id=cv_id)
         embed_and_upload_chunks(chunks, cv_id=cv_id, cv_title=cv_title, structured_data=structured_data)
@@ -191,7 +174,7 @@ async def get_all_cvs():
         cursor.execute("SELECT * FROM cv_metadata")
         rows = cursor.fetchall()
 
-        keys = ["cv_title", "cv_id", "name", "title", "email", "phone", "linkedin", "summary"]
+        keys = ["cv_title", "cv_id", "name", "job_title", "email", "phone_number", "linkedin", "profile_summary"]
         result = [dict(zip(keys, row)) for row in rows]
         return result
     except Exception as e:

@@ -138,7 +138,7 @@
     "Docker",
     "Jenkins",
     "Postman",
-    "Team Foundation Server",
+    "Team Foundation Server (TFS)",
     "Microsoft IIS",
     "Agile",
     "Scrum",
@@ -147,9 +147,9 @@
     "Jira",
     "Version Control",
     "Sprint Planning",
-    "Microservices",
-    "PowerShell",
-    ".NET",
-    "T-SQL"
+    "Microservices architecture",
+    ".NET Core",
+    "T-SQL",
+    "PowerShell"
   ]
 }

@@ -13,11 +13,11 @@ CREATE TABLE IF NOT EXISTS cv_metadata (
     cv_title TEXT PRIMARY KEY,
     cv_id TEXT,
     name TEXT,
-    title TEXT,
+    job_title TEXT,
     email TEXT,
-    phone TEXT,
+    phone_number TEXT,
     linkedin TEXT,
-    summary TEXT
+    profile_summary TEXT
 )
 """)
 

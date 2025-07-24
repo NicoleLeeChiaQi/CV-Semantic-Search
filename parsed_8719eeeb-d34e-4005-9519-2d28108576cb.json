@@ -1,0 +1,121 @@
+{
+  "name": "Jomel C. Recto",
+  "email": "jomel.c.recto@gmail.com",
+  "phone": "09178494463",
+  "linkedin": null,
+  "job_title": "Software Developer Lead / Associate Manager",
+  "profile_summary": "Jomel is currently employed at ACCENTURE as a Software Development Associate Manager. Before joining Accenture, he worked for Capgemini for 2 years in Mainframe. He has an advanced knowledge in COBOL, JCL, DB2, SQL, ISPF, CICS, Natural, ADABAS, and VSAM.",
+  "education": [
+    {
+      "degree": "B.S. in Electronics and Communications Engineering",
+      "school": "Technological University of the Philippines, Manila",
+      "date": "May 2004"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Developer Lead / Associate Manager",
+      "company": "Accenture, Inc.",
+      "start_date": "May 2024",
+      "end_date": "Present",
+      "responsibilities": []
+    },
+    {
+      "role": "Software Developer Lead / Associate Manager",
+      "company": "Accenture, Inc.",
+      "start_date": "October 2023",
+      "end_date": "April 2024",
+      "responsibilities": [
+        "Part of the project that support Legacy Applications of the bank.",
+        "Supporting clients and users in their daily business needs.",
+        "Performing analysis of modules and job streams and sends it to clients to help them in their planning for migration into the new system.",
+        "Performing job scheduling analysis and add/remove job dependencies thru PDF scheduling tool.",
+        "Providing support and help the team in the analysis of production abend and ensure that the team meets the client SLAs.",
+        "Performing Requirements gathering, Requirement Analysis, create Functional and Technical designs and performs code development and deliver modules based on agreed schedule."
+      ]
+    },
+    {
+      "role": "Software Developer Lead",
+      "company": "Accenture, Inc.",
+      "start_date": "August 2012",
+      "end_date": "September 2023",
+      "responsibilities": [
+        "The project deals with the account maintenance and CORE functionality of the bank.",
+        "Design and develop Batch and Online COBOL programs and JCL, create unit test plans, perform unit testing and participate in integration testing.",
+        "Coordinate with Front-end and Back-end developers and providing support during Integration and System testing.",
+        "Provide support in test defect analysis and implementation of fixes in accordance with the release plan.",
+        "Gather requirements, Requirement Analysis, create Functional and Technical designs.",
+        "Onshore and offshore team coordinator.",
+        "Manage offshore team and provide status report to Managers.",
+        "The project supports the development of the SEPA integration into the Online Portals of the Bank.",
+        "The team was responsible for the development of batch and online programs and JCL, create unit test plans and participate in assembly testing.",
+        "The team also provide support in test defect analysis and implementation of fixes, in accordance to release plan."
+      ]
+    },
+    {
+      "role": "Consultant – Developer",
+      "company": "CAPGEMINI",
+      "start_date": "May 2010",
+      "end_date": "August 2012",
+      "responsibilities": [
+        "The project deals with small enhancements dealing with the CORE functionality of the bank.",
+        "Analysis of the requirements, building and testing of codes, and migrating components until it goes live in production.",
+        "Directly interact and report to clients with regards to the requirements and tasks.",
+        "The project deals with supporting batch jobs in QA and UAT.",
+        "Investigates and provides resolution for job abend in QA and in UAT.",
+        "Provide documentations and handover summary of the abend to Managers.",
+        "The project deals with the conversions of 186 Fixed Income reports to Excel spreadsheet format via Monarch tool.",
+        "Analysis of the reports and creates Monarch model to convert the reports to excel file.",
+        "Development, testing and migration of the models to the report server.",
+        "Provide documentation and training guide on how to use Monarch tools.",
+        "Facilitated training sessions for using Monarch tool.",
+        "The RTTM system provides NSCC participants an automated, real-time interface to submit broker-to-broker trade information and receive RTTM output for status updates on these trades.",
+        "Directed users with analysis and investigation done on the project.",
+        "Involved in the development, testing and deployment of the new functionality.",
+        "Coordinated with the users in performing User testing and provide support."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Accenture, Inc.",
+      "start_date": "May 2007",
+      "end_date": "July 2009",
+      "responsibilities": [
+        "The project deals with the maintenance and enhancements for credits cards users and credit card billing process.",
+        "Responsible in the design, developing, coding and testing of programs.",
+        "Providing documentation, at a detailed level, that includes but not limited to programmer's specification and validation plan which actually captures the requirements provided by the client.",
+        "Performing thorough unit and regression test on all changes.",
+        "Assist team mates on their development tasks.",
+        "The project deals with the maintenance and enhancement of the billing process for the customers and accounts.",
+        "Responsible in the design, developing, coding and testing of programs.",
+        "Providing documentation, at a detailed level, that includes but not limited to programmer's specification and validation plan which actually captures the requirements provided by the client.",
+        "Provide call supports.",
+        "Able to identify issues or problems that impede the successful completion of a project's coding and validation, assessing their magnitude of impact, and providing possible recommendations to leads in resolving these issues or problems.",
+        "Ensuring the quality is never overlooked in developing, documenting and coding deliverable.",
+        "Performing thorough unit and regression test on all changes.",
+        "Assist team mates on their development tasks."
+      ]
+    }
+  ],
+  "skills": [
+    "COBOL",
+    "JCL",
+    "DB2",
+    "SQL",
+    "ISPF",
+    "CICS",
+    "Natural",
+    "ADABAS",
+    "VSAM",
+    "Microsoft Suite of Applications",
+    "CNC Machine Programming",
+    "Monarch Reports",
+    "Git Bash",
+    "Perl",
+    "Project Management",
+    "Strategic/Tactical Planning",
+    "Business Analysis and Development",
+    "Budgeting/Forecasting",
+    "New Product Development"
+  ]
+}
