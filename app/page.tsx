@@ -32,7 +32,16 @@ export default function CVSemanticSearch() {
     try {
       const res = await fetch("http://localhost:8000/get_all_cvs")
       const data = await res.json()
-      setSearchResults(data)
+      const formatted = data.map((cv: any, index: number) => ({
+        cv_id: cv.cv_id,
+        name: cv.name || "Unknown",
+        job_title: cv.job_title || "No title listed",
+        email: cv.email || "Email not provided",
+        phone_number: cv.phone_number || "Phone not provided",
+        linkedin: cv.linkedin || "LinkedIn not available",
+        profile_summary: cv.profile_summary || "No summary available.",
+      }))
+      setSearchResults(formatted)      
     } catch (err) {
       console.error("Error fetching CVs:", err)
     }
@@ -176,7 +185,9 @@ const handleSearch = async () => {
 
             {searchResults.length > 0 && (
               <div className="space-y-4">
-                <h2 className="text-2xl font-semibold text-slate-900">Search Results ({searchResults.length})</h2>
+                <h2 className="text-2xl font-semibold text-slate-900">
+                  Search Results ({searchResults.length})
+                </h2>
                 {searchResults.map((candidate) => (
                   <Card key={candidate.cv_id} className="hover:shadow-lg transition-shadow">
                     <CardContent className="p-6">
@@ -192,60 +203,44 @@ const handleSearch = async () => {
                             </AvatarFallback>
                           </Avatar>
                           <div>
-                            <h3 className="text-xl font-semibold text-slate-900">{candidate.name}</h3>
-                            <p className="text-sm text-slate-600">{candidate.title ?? "No title listed"}</p>
-                            <p className="text-sm text-slate-500">{candidate.location ?? "Location not available"}</p>
+                            <h3 className="text-xl font-semibold text-slate-900">
+                              {candidate.name}
+                            </h3>
+                            <p className="text-sm text-slate-600">
+                              {candidate.job_title || "No title listed"}
+                            </p>
                           </div>
                         </div>
                       </div>
 
-                      {candidate.summary && (
-                        <p className="text-sm text-slate-700 mb-4">
-                          {candidate.summary.length > 160
-                            ? candidate.summary.slice(0, 160) + "..."
-                            : candidate.summary}
+                      <div className="text-sm text-slate-700 space-y-1 mb-4">
+                        <p><strong>Email:</strong> {candidate.email || "Not provided"}</p>
+                        <p><strong>Phone:</strong> {candidate.phone_number || "Not provided"}</p>
+                        <p><strong>LinkedIn:</strong> {candidate.linkedin ? (
+                          <a
+                            href={candidate.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 underline"
+                          >
+                            {candidate.linkedin}
+                          </a>
+                        ) : "Not available"}</p>
+                      </div>
+
+                      {candidate.profile_summary && (
+                        <p className="text-sm text-slate-700 mb-2">
+                          {candidate.profile_summary.length > 500
+                            ? candidate.profile_summary.slice(0, 500) + "..."
+                            : candidate.profile_summary}
                         </p>
                       )}
-
-                      {candidate.skills && candidate.skills.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-4">
-                          {candidate.skills.map((skill: string, index: number) => (
-                            <span
-                              key={index}
-                              className="px-2 py-1 text-xs bg-slate-100 text-slate-800 rounded-full"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          className="flex items-center gap-1"
-                          onClick={() => (window.location.href = `/profile/${candidate.cv_id}`)}
-                        >
-                          <Eye className="h-3 w-3" />
-                          View Profile
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="flex items-center gap-1 bg-transparent"
-                          onClick={() =>
-                            window.open(`http://localhost:8000/download_cv/${candidate.cv_id}`, '_blank')
-                          }
-                        >
-                          <Download className="h-3 w-3" />
-                          Download CV
-                        </Button>
-                      </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             )}
+
           </TabsContent>
 
           <TabsContent value="upload" className="space-y-6">
