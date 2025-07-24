@@ -41,9 +41,7 @@ export default function CVSemanticSearch() {
   fetchCVs()
 }, [])
 
-  
-
-const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
   const file = event.target.files?.[0];
   if (!file || file.type !== "application/pdf") {
     alert("Only PDF files are supported.");
@@ -56,27 +54,33 @@ const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
   const formData = new FormData();
   formData.append("file", file);
 
-  try {
-    const response = await fetch("http://localhost:8000/parse_cv_with_chunks", {
-      method: "POST",
-      body: formData,
-    });
+  const xhr = new XMLHttpRequest();
 
-    if (!response.ok) {
-      throw new Error("Failed to upload CV.");
+  xhr.upload.onprogress = (event) => {
+    if (event.lengthComputable) {
+      const percent = Math.round((event.loaded / event.total) * 100);
+      setUploadProgress(percent);
     }
+  };
 
-    const result = await response.json();
-    console.log("✅ Parsed result:", result);
-
-    // TODO: optionally save result.cv_id or structured_data to local state
-    setUploadProgress(100);
-  } catch (error) {
-    console.error("❌ Upload failed:", error);
-    alert("Error uploading CV.");
-  } finally {
+  xhr.onload = () => {
     setIsUploading(false);
-  }
+    if (xhr.status === 200) {
+      console.log("✅ Parsed result:", JSON.parse(xhr.responseText));
+      setUploadProgress(100);
+    } else {
+      console.error("❌ Upload failed:", xhr.responseText);
+      alert("Error uploading CV.");
+    }
+  };
+
+  xhr.onerror = () => {
+    setIsUploading(false);
+    alert("Error uploading CV.");
+  };
+
+  xhr.open("POST", "http://localhost:8000/parse_cv_with_chunks");
+  xhr.send(formData);
 };
 
 const handleSearch = async () => {
