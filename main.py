@@ -152,9 +152,10 @@ Resume:
         # Save metadata into SQLite
         cursor = conn.cursor()
         cursor.execute("""
-            INSERT OR REPLACE INTO cv_metadata (cv_id, name, title, email, phone, linkedin, summary)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT OR REPLACE INTO cv_metadata (cv_title, cv_id, name, title, email, phone, linkedin, summary)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
+            cv_title,
             cv_id,
             structured_data.get("name"),
             structured_data.get("title"),
@@ -190,7 +191,7 @@ async def get_all_cvs():
         cursor.execute("SELECT * FROM cv_metadata")
         rows = cursor.fetchall()
 
-        keys = ["cv_id", "name", "title", "email", "phone", "linkedin", "summary"]
+        keys = ["cv_title", "cv_id", "name", "title", "email", "phone", "linkedin", "summary"]
         result = [dict(zip(keys, row)) for row in rows]
         return result
     except Exception as e:

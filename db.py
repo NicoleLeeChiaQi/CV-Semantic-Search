@@ -10,7 +10,8 @@ cursor = conn.cursor()
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS cv_metadata (
-    cv_id TEXT PRIMARY KEY,
+    cv_title TEXT PRIMARY KEY,
+    cv_id TEXT,
     name TEXT,
     title TEXT,
     email TEXT,

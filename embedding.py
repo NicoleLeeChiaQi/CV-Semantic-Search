@@ -22,7 +22,25 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
     cursor = conn.cursor()
     collection_name = f"cv_chunks_{cv_title}"
 
-    # Check if collection already exists
+    # ❗️Check if CV already exists in SQLite
+    cursor.execute("SELECT 1 FROM cv_metadata WHERE cv_title = ?", (cv_title,))
+    exists = cursor.fetchone()
+
+    if exists:
+        print(f"♻️ CV titled '{cv_title}' already exists. Overwriting...")
+
+        # ✅ Delete metadata
+        cursor.execute("DELETE FROM cv_metadata WHERE cv_title = ?", (cv_title,))
+        conn.commit()
+
+        # ✅ Delete existing collection from Qdrant (if it exists)
+        try:
+            qdrant.delete_collection(collection_name=collection_name)
+            print(f"🗑️ Deleted existing Qdrant collection '{collection_name}'.")
+        except Exception as e:
+            print(f"⚠️ Failed to delete existing Qdrant collection '{collection_name}': {e}")
+
+    # (Re)create collection
     existing_collections = qdrant.get_collections().collections
     collection_names = [c.name for c in existing_collections]
 
@@ -39,7 +57,6 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
     timestamp = datetime.utcnow().isoformat()
 
     for chunk in cv_chunks:
-        # Extract text
         if "text" in chunk:
             text = chunk["text"]
         elif "responsibilities" in chunk:
@@ -50,7 +67,6 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
         if not text.strip():
             continue
 
-        # Metadata
         meta = {
             "cv_id": cv_id,
             "cv_title": cv_title,
@@ -77,7 +93,6 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
         print("⚠️ No valid text chunks found to embed.")
         return
 
-    # Embedding
     print(f"🔢 Embedding {len(texts)} chunks...")
     embeddings = embedding_model.encode(texts, show_progress_bar=True)
     print(f"✅ Done embedding.")
@@ -90,23 +105,6 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
     try:
         qdrant.upsert(collection_name=collection_name, points=points)
         print(f"🚀 Uploaded {len(points)} chunks to Qdrant collection '{collection_name}'.")
-
-        # ✅ Insert into SQLite ONLY AFTER SUCCESS
-        cursor.execute("""
-            INSERT INTO cv_metadata (cv_id, name, title, email, phone, linkedin, summary)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (
-            cv_id,
-            structured_data.get("name", ""),
-            structured_data.get("title", ""),
-            structured_data.get("email", ""),
-            structured_data.get("phone_number", ""),
-            structured_data.get("linkedin", ""),
-            structured_data.get("summary", "")
-        ))
-        conn.commit()
-        print(f"💾 Metadata inserted for CV ID '{cv_id}' into SQLite.")
-    
     except Exception as e:
-        print(f"❌ Failed to upload or insert metadata. Error: {e}")
+        print(f"❌ Failed to upload chunks. Error: {e}")
         raise e
