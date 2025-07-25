@@ -79,6 +79,7 @@ def embed_and_upload_chunks(cv_chunks: List[Dict], cv_id: str, cv_title: str, st
             "email": structured_data.get("email", ""),
             "linkedin": structured_data.get("linkedin", ""),
             "phone_number": structured_data.get("phone_number", ""),
+            "photo_base64": structured_data.get("photo_base64"),
             "profile_summary": structured_data.get("profile_summary", "")
         }
 

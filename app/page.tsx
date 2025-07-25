@@ -16,8 +16,13 @@ import { Progress } from "@/components/ui/progress"
 
 type SearchResult = {
   name: string
-  score: number
+  score?: number
   summary: string
+  job_title?: string
+  email?: string
+  phone_number?: string
+  linkedin?: string
+  photo_base64?: string // ✅ add this
 }
 
 export default function CVSemanticSearch() {
@@ -98,13 +103,13 @@ const handleSearch = async () => {
     const formattedResults = data.map((candidate: any, index: number) => ({
       cv_id: candidate.cv_id,
       name: candidate.name || "Unknown",
-      title: candidate.title || "Unknown Title",
+      job_title: candidate.title || "Unknown Title",
       email: candidate.email || "Not Provided",
       phone_number: candidate.phone_number || "Not Provided",
       linkedin: candidate.linkedin || "Not Provided",
       summary: candidate.summary || "No summary available.",
       matchScore: Math.round((candidate.matchScore || 0) * 100), // 💡 multiply by 100
-      avatar: "/placeholder.svg",
+      photo_base64: candidate.photo_base64 || null,
     }));
 
     setSearchResults(formattedResults);
@@ -192,7 +197,10 @@ const handleSearch = async () => {
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-4">
                           <Avatar className="h-12 w-12">
-                            <AvatarImage src="/placeholder.svg" alt={candidate.name} />
+                            <AvatarImage 
+                            src={candidate.photo_base64 ? `data:image/png;base64,${candidate.photo_base64}` : "/placeholder.svg"}
+                            alt={candidate.name} 
+                            />
                             <AvatarFallback>
                               {candidate.name
                                 .split(" ")

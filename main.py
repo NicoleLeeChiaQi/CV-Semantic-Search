@@ -6,6 +6,7 @@ import re
 import os
 import json
 import uuid
+import base64
 from dotenv import load_dotenv
 import google.generativeai as genai
 import demjson3  # For robust JSON parsing
@@ -29,6 +30,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(query_router)
+
+def extract_first_image_base64(doc):
+    try:
+        first_page = doc[0]  # Usually, the photo is on the first page
+        img_list = first_page.get_images(full=True)
+        print(f"Found {len(img_list)} images on first page")  # Debug line
+
+
+        if img_list:
+            xref = img_list[0][0]
+            pix = fitz.Pixmap(doc, xref)
+            if pix.n < 5:  # this is GRAY or RGB
+                img_data = pix.tobytes("png")
+                print("Successfully extracted image")  # Debug line
+                return base64.b64encode(img_data).decode("utf-8")
+            else:  # CMYK: convert to RGB first
+                pix = fitz.Pixmap(fitz.csRGB, pix)
+                img_data = pix.tobytes("png")
+        else:
+            print("No images found in PDF")  # Debug line
+            return None
+    except Exception as e:
+        print(f"Image extraction error: {str(e)}")  # Debug line
+        return None
 
 # === Text cleaner ===
 def clean_extracted_text(text: str) -> str:
@@ -68,6 +93,8 @@ async def parse_cv(file: UploadFile = File(...)):
         pdf_bytes = await file.read()
         pdf_stream = io.BytesIO(pdf_bytes)
         doc = fitz.open(stream=pdf_stream, filetype="pdf")
+        profile_image_base64 = extract_first_image_base64(doc)
+        print(f"Extracted image: {profile_image_base64[:30]}..." if profile_image_base64 else "No image found")
         raw_text = "".join([page.get_text() for page in doc])
         cleaned_text = clean_extracted_text(raw_text)
 
@@ -170,6 +197,7 @@ Resume:
         # Fix Gemini output
         structured_data = fix_common_json_issues(raw_response)
         structured_data["profile_summary"] = filtered_summary or "No relevant summary found."
+        structured_data["photo_base64"] = profile_image_base64
 
         # === Fallback extraction from raw text (if any required fields are missing) ===
         if not structured_data.get("email"):
@@ -212,7 +240,8 @@ Resume:
             "cv_id": cv_id,
             "structured_data": structured_data,
             "num_chunks": len(chunks),
-            "summary": summary
+            "summary": summary,
+            "photo_base64": profile_image_base64
         }
 
     except Exception as e:

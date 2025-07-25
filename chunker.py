@@ -5,6 +5,31 @@ from typing import List, Dict, Optional
 def keyword_chunk(cv_json: Dict, cv_id: str) -> List[Dict]:
     chunks = []
 
+    # Job Title
+    job_title = cv_json.get("job_title")
+    if isinstance(job_title, str) and job_title.strip():
+        chunks.append({
+            "cv_id": cv_id,
+            "section": "job_title",
+            "text": job_title.strip()
+        })
+
+    # Projects
+    projects = cv_json.get("projects", [])
+    if isinstance(projects, list):
+        for proj in projects:
+            try:
+                chunks.append({
+                    "cv_id": cv_id,
+                    "section": "projects",
+                    "name": proj.get("name", ""),
+                    "description": proj.get("description", ""),
+                    "tech_stack": proj.get("tech_stack", ""),
+                    "text": f"{proj.get('name', '')} - {proj.get('description', '')} using {proj.get('tech_stack', '')}"
+                })
+            except Exception as e:
+                print("⚠️ Projects parsing error:", e)
+
     # Profile Summary
     profile = cv_json.get("profile_summary")
     if isinstance(profile, str) and profile.strip():

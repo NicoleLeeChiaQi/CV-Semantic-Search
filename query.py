@@ -30,7 +30,7 @@ SECTION_WEIGHTS = {
 SECTION_THRESHOLDS = {
     "experience": 0.7,
     "skills": 0.85,
-    "education": 0.6,
+    "education": 0.2,
     "projects": 0.7
 }
 P = 0.4
@@ -96,7 +96,7 @@ def match_job_description(request: JDRequest):
 
     print(f"✅ Total CVs matched: {len(matches_by_cv)}")
 
-    # Step 4: Score each CV
+ # Step 4: Score each CV
     results = []
     for (cv_id, cv_title), matches in matches_by_cv.items():
         section_scores = {}
@@ -215,6 +215,7 @@ def match_job_description(request: JDRequest):
                     "location": payload.get("location", ""),
                     "summary": refined_summary,
                     "skills": payload.get("skills", []),
+                    "photo_base64": payload.get("photo_base64"),
                     "matchScore": next((r["final_score"] for r in results if r["cv_id"] == cv_id), 0),
                 })
                 break
