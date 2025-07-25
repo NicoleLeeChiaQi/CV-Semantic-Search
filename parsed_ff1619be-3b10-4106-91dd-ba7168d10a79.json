@@ -1,0 +1,84 @@
+{
+  "name": "AL JAYSON BALINGTON",
+  "email": "aljaysonbalington@gmail.com",
+  "phone_number": "+639456385506",
+  "linkedin": null,
+  "job_title": "Software Engineer",
+  "education": [
+    {
+      "degree": "BS in Computer Engineering",
+      "school": "Universidad De Manila",
+      "date": "2007-2012"
+    },
+    {
+      "degree": "Secondary Education",
+      "school": "Mary Auxillium Academy",
+      "date": "2001-2005"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Senior Software Engineer",
+      "company": "Accenture Inc.",
+      "start_date": "Feb 2017",
+      "end_date": "Jun 2022",
+      "responsibilities": []
+    },
+    {
+      "role": "Application Analyst/Developer",
+      "company": "Bank of the Philippine Islands",
+      "start_date": "Oct 2012",
+      "end_date": "Oct 2015",
+      "responsibilities": []
+    },
+    {
+      "role": "CSV Developer",
+      "company": "Magenic/Cognizant Softvision",
+      "start_date": "Jul 2022",
+      "end_date": "May 2024",
+      "responsibilities": [
+        "Assigned to a global team supporting an e-commerce site for one the leading global tech companies, fixing bugs and implementing changes/enhancements.",
+        "Worked on some major solution framework upgrades and integrations and Azure Functions Migrations using Terraform"
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Chevron Holdings Inc.",
+      "start_date": "Nov 2024",
+      "end_date": "Apr 2025",
+      "responsibilities": [
+        "Contributed to a ground-up software build that will be used for the company's carbon accounting.",
+        "Major technologies used are: Angular, .NET / Entity Framework and SQL Server"
+      ]
+    }
+  ],
+  "skills": [
+    ".NET",
+    "C#",
+    "MVC",
+    "WinForms",
+    "Core",
+    ".Net Framework",
+    "Modern Workplace",
+    "SharePoint",
+    "Power Apps",
+    "MSSQL",
+    "T-SQL",
+    "SSIS",
+    "ETL",
+    "HTML",
+    "CSS",
+    "JS",
+    "React",
+    "Angular",
+    "SQL Server",
+    "TSQL",
+    "Azure",
+    "Terraform",
+    "Application Development",
+    "Remediation and Maintenance",
+    "DevOps and Build Management",
+    "Agile Team Practices"
+  ],
+  "profile_summary": "AL JAYSON BALINGTON SOFTWARE ENGINEER PHONE/VIBER EMAIL ADDRESS Bacoor City, Cavite, PHL +639456385506 aljaysonbalington@gmail.com PROFILE EDUCATION HISTORY SKILLS REFERENCE WORK EXPERIENCE AJ has 10+ years of experience in application support and development for several business industries with focus in C# programming and .NET Experienced several IT roles ranging from application development, run&support and migration tool operator.\nAssigned with project in industries such as tobacco, Insurance and Banking.\nSenior Software Engineer Accenture Inc. | Mandaluyong | Feb 2017 - Jun 2022 Application Analyst/Developer Bank of the Philippine Islands | Makati | Oct 2012 - Oct 2015 2007 - 2012 BS in Computer Engineering Universidad De Manila .NET (C#, MVC, WinForms, Core, .Net Framework) Modern Workplace (SharePoint, Power Apps) MSSQL / T-SQL / SSIS / ETL HTML/CSS/JS/React/Angular SQL Server (TSQL) Azure + Terraform Sr. Software Engineer B3 Cognizant +639985926972 Tech Arch Delivery Mgr.\nWorked on some major solution framework upgrades and integrations and Azure Functions Migrations using Terraform CSV Developer Magenic/Cognizant Softvision | Makati | Jul 2022 - May 2024 Paul James Galang Training Specialist II Virtoren Services Inc.\nMajor technologies used are: Angular, .NET / Entity Framework and SQL Server Software Engineer Chevron Holdings Inc. | Makati | Nov 2024 - Apr 2025"
+}

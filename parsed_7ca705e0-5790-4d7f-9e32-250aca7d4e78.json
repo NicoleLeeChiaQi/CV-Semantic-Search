@@ -1,0 +1,95 @@
+{
+  "name": "Gerry Sambrano",
+  "email": "gerrysambrano51@gmail.com",
+  "phone_number": "0907-741-2230",
+  "linkedin": null,
+  "job_title": "Analyst Programmer",
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Engineering",
+      "school": "Pamantasan ng Cabuyao",
+      "date": "2011–2018"
+    },
+    {
+      "degree": null,
+      "school": "Cabuyao National High School",
+      "date": "2007-2011"
+    },
+    {
+      "degree": null,
+      "school": "Jose Rizal Memorial School",
+      "date": null
+    }
+  ],
+  "experience": [
+    {
+      "role": "Analyst Programmer",
+      "company": "Amkor Technology Philippines",
+      "start_date": "September 2022",
+      "end_date": "Current",
+      "responsibilities": [
+        "Designed, developed, tested, and debugged applications across multiple programming languages to ensure optimal functionality and performance. Utilized Java for API development, C# for mobile applications, and VB.NET for desktop solutions.",
+        "Translated user requirements into functional software solutions.",
+        "Expanded industry knowledge through ongoing technical skill development.",
+        "Collaborated with engineers and developers to enhance system efficiency.",
+        "Conducted user acceptance testing to ensure software accuracy and reliability."
+      ]
+    },
+    {
+      "role": "Apprentice Engineer",
+      "company": "Amkor Technology Philippines",
+      "start_date": "April 2022",
+      "end_date": "September 2022",
+      "responsibilities": [
+        "Built, tested, and fixed Java applications to ensure they work properly.",
+        "Studied user needs to create effective software solutions.",
+        "Worked with engineers and teams to improve code and system performance.",
+        "Checking if equipment meets SECS/GEM factory standards"
+      ]
+    },
+    {
+      "role": "Machining Engineer",
+      "company": "Shin-Etsu Magnetics Philippines, Inc",
+      "start_date": "June 2019",
+      "end_date": "December 2019",
+      "responsibilities": [
+        "Fixed basic machine issues and set up equipment for smooth operation.",
+        "Recorded operators' total output to track production.",
+        "Supervised a small team of machine operators to maintain efficiency.",
+        "Checked product thickness, profiling, and appearance for quality.",
+        "Prepared reports to document production performance.",
+        "Assigned operators to machines based on workflow needs."
+      ]
+    },
+    {
+      "role": "IT Technical Support (On-the-Job Training)",
+      "company": "Union Galvasteel Corporation",
+      "start_date": "April 2017",
+      "end_date": "May 2018",
+      "responsibilities": [
+        "Set up and fixed computers to ensure proper function.",
+        "Managed daily data backups for security and recovery.",
+        "Helped users with technical issues and troubleshooting.",
+        "Set up LAN cables and maintained network connections.",
+        "Kept track of IT inventory and updated system records."
+      ]
+    }
+  ],
+  "skills": [
+    "Object-Oriented programming",
+    "C#",
+    "VB.net",
+    "Java",
+    "Software development",
+    "testing",
+    "debugging",
+    "User Acceptance Testing",
+    "Database Management",
+    "MSSQL",
+    "IT Troubleshooting",
+    "Technical Assistance",
+    "Helpdesk Support",
+    "User Assistance"
+  ],
+  "profile_summary": "Highly motivated IT professional with expertise in programming, system analysis, and application development and troubleshooting. Adept at optimizing workflows, developing efficient technical solutions and collaborating with teams to drive success WORK EXPERIENCE  Analyst Programmer, Amkor Technology Philipinnes Cupang, Muntinlupa City, Metro Manila September 2022 - Current  Designed, developed, tested, and debugged applications across multiple programming languages to ensure optimal functionality and performance. Utilized Java for API development, C# for mobile applications, and VB.NET for desktop solutions.\n Collaborated with engineers and developers to enhance system efficiency.\n Apprentice Engineer, Amkor Technology Philipinnes Cupang Muntinlupa City, Metro Manila April 2022 - September 2022  Built, tested, and fixed Java applications to ensure they work properly.\n Worked with engineers and teams to improve code and system performance.\n Checking if equipment meets SECS/GEM factory standards  Machining Engineer, Shin-Etsu Magnetics Philippines, Inc."
+}

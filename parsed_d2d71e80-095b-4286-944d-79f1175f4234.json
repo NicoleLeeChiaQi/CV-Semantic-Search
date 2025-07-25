@@ -1,0 +1,64 @@
+{
+  "name": "ROY EMMANUEL RESMA",
+  "email": "royresma@yahoo.com",
+  "phone_number": "09994700750",
+  "linkedin": null,
+  "job_title": ".Net Developer / Programmer",
+  "education": [
+    {
+      "degree": "B.S. in Computer Science",
+      "school": "Asian Institute of Computer Studies",
+      "date": "2011-2015"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Data Analyst (Health claims processor)",
+      "company": "Freelancing",
+      "start_date": "2018",
+      "end_date": "2022",
+      "responsibilities": [
+        "Responsible for end to end transaction processing.",
+        "Handles issue resolution to ensure department and customer needs are met.",
+        "Building shopify websites, managing social media pages and building/installing software/repairing clients computer."
+      ]
+    },
+    {
+      "role": ".Net Developer / Programmer",
+      "company": "MAXIMA MACHINERIES, INC.",
+      "start_date": "May 2023",
+      "end_date": "Present",
+      "responsibilities": [
+        "Built a user-friendly ERP web app using C#, ASP.NET MVC for Maxima Machineries.",
+        "Leveraged ASP .NET MVC, Entity Framework, and modern web technologies (HTML, CSS, JavaScript, Ajax) to ensure a seamless user experience and data flow."
+      ]
+    },
+    {
+      "role": null,
+      "company": "Accenture",
+      "start_date": "October 9, 2015",
+      "end_date": "March 16, 2017",
+      "responsibilities": []
+    }
+  ],
+  "skills": [
+    "C#",
+    "ASP.Net MVC",
+    "HTML",
+    "Javascript",
+    "Ajax",
+    "Json",
+    "SQL",
+    "GitHub",
+    "Computer build/repair",
+    "Social media managing",
+    "Shopify website developer",
+    "English",
+    "Tagalog",
+    ".NET Framework",
+    "CSS",
+    "jQuery",
+    "Entity Framework"
+  ],
+  "profile_summary": "Accenture October 9, 2015 – March 16, 2017 Freelancing 2018 - 2022 Data Analyst (Health claims processor) Virtual assistant & Computer technician Education 2011-2015 B.S. in Computer Science Asian Institute of Computer Studies Expertise C#, ASP.Net MVC, HTML, Javascript, Ajax, Json, SQL, GitHub Computer build/repair Social media managing Shopify website developer Language English Tagalog • Aspiring .Net Developer: 1 Year of experience building web applications with ASP.NET MVC and .NET Framework.\n• Web Development Skills: Proficient in HTML, CSS, JavaScript, and jQuery for a well-rounded front-end approach.\n• Data Expertise: Utilize SQL and Entity Framework for efficient data access and manipulation.\nLeveraged ASP .NET MVC, Entity Framework, and modern web technologies (HTML, CSS, JavaScript, Ajax) to ensure a seamless user experience and data flow.\nMAXIMA MACHINERIES, INC. May 2023 - Present (1 year) .Net Developer / Programmer"
+}

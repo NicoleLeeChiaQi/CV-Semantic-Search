@@ -13,6 +13,7 @@ from chunker import keyword_chunk
 from embedding import embed_and_upload_chunks
 from query import router as query_router
 from db import conn  # ← new import for SQLite
+import nltk
 
 # === Load environment ===
 load_dotenv()
@@ -70,16 +71,41 @@ async def parse_cv(file: UploadFile = File(...)):
         raw_text = "".join([page.get_text() for page in doc])
         cleaned_text = clean_extracted_text(raw_text)
 
+        nltk.download("punkt", quiet=True)
+        from nltk.tokenize import sent_tokenize
+
+        try:
+            nltk.data.find("tokenizers/punkt")
+        except LookupError:
+            nltk.download("punkt")
+
+        sentences = sent_tokenize(cleaned_text)
+        if not sentences:
+            sentences = [cleaned_text]
+        summary = " ".join(sentences[:3])
+
+        # Define keywords that recruiters may care about (you can update this list)
+        RECRUITER_KEYWORDS = ["Python", "Java", "COBOL", "SQL", "JCL", "Mainframe", "Leadership", "Project", "Developer", "Engineer"]
+
+        # Extract relevant lines from the cleaned text based on keyword matches
+        relevant_lines = [
+            line for line in cleaned_text.split("\n")
+            if any(kw.lower() in line.lower() for kw in RECRUITER_KEYWORDS)
+        ]
+
+        # Join the top N relevant lines (you can limit to ~400 characters if needed)
+        filtered_summary = "\n".join(relevant_lines[:5])  # just the first 5 matching lines
+
+
         # === Prompt Gemini ===
         prompt = f"""
 You are an expert CV parser. Given the following CV text, extract the following fields in structured JSON format:
 
 - name: full name (string)
 - email: contact email (string)
-- phone: contact number (string)
+- phone_number: contact number (string)
 - linkedin: LinkedIn profile URL (string or null if not found)
 - job_title: current or most recent job title (string)
-- profile_summary: a 2–3 sentence professional summary (string)
 
 - education: a list of objects, each with:
   - degree (string)
@@ -97,6 +123,7 @@ You are an expert CV parser. Given the following CV text, extract the following 
   Do not return dictionaries, objects, or nested lists.
 
 Respond **only** in valid JSON format. Do not include any extra commentary or explanation. 
+Return all fields, using `null` if data is not found. 
 The structure **must exactly match** this format:
 
 {{
@@ -140,11 +167,35 @@ Resume:
         response = model.generate_content(prompt)
         raw_response = response.text.strip()
 
+        # Fix Gemini output
         structured_data = fix_common_json_issues(raw_response)
+        structured_data["profile_summary"] = filtered_summary or "No relevant summary found."
 
-        if not structured_data.get("name") or not structured_data.get("email"):
-            raise HTTPException(status_code=500, detail="Missing required fields like name/email.")
+        # === Fallback extraction from raw text (if any required fields are missing) ===
+        if not structured_data.get("email"):
+            email_match = re.search(r'[\w\.-]+@[\w\.-]+\.\w+', cleaned_text)
+            if email_match:
+                structured_data["email"] = email_match.group(0)
 
+        if not structured_data.get("phone_number"):
+            phone_match = re.search(r'(\+?\d[\d\s\-]{7,}\d)', cleaned_text)
+            if phone_match:
+                structured_data["phone_number"] = phone_match.group(0)
+
+        if not structured_data.get("name"):
+            # Heuristic fallback: top 3 lines from the CV
+            top_lines = cleaned_text.strip().split("\n")[:3]
+            possible_name = next((line.strip() for line in top_lines if len(line.strip().split()) in [2, 3]), None)
+            if possible_name:
+                structured_data["name"] = possible_name
+
+        # === Final strict check ===
+        missing_fields = [field for field in ["name", "email", "phone_number"] if not structured_data.get(field)]
+        if missing_fields:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Missing required fields: {', '.join(missing_fields)}"
+            )
         # === Generate CV ID and Store Metadata ===
         cv_id = str(uuid.uuid4())
         cv_title = os.path.splitext(file.filename)[0]
@@ -160,7 +211,8 @@ Resume:
         return {
             "cv_id": cv_id,
             "structured_data": structured_data,
-            "num_chunks": len(chunks)
+            "num_chunks": len(chunks),
+            "summary": summary
         }
 
     except Exception as e:

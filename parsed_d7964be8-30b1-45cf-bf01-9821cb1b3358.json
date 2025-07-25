@@ -1,0 +1,114 @@
+{
+  "name": "CHANDRAKALA.P",
+  "email": "chadiv1987@gmail.com",
+  "phone_number": "7299071005, 9894324536",
+  "linkedin": null,
+  "job_title": "Delivery Module Lead",
+  "education": [
+    {
+      "degree": "Bachelor of Engineering - Electronics and Communication",
+      "school": "IFET college of Engineering, Anna University",
+      "date": "2009"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Delivery Module Lead",
+      "company": "Mphasis",
+      "start_date": "6th Sep 2024",
+      "end_date": "Present",
+      "responsibilities": [
+        "Understanding the Current System and document the inputs, outputs, triggers, priorities, timing, and any other systems that interact with the application.",
+        "Identifying and removing redundant or obsolete code can streamline the migration process and reduce bloat in the new environment.",
+        "Design the technical solutions for migrating applications, considering the target environment and ensuring compatibility",
+        "Collaborate with other IT teams, including project managers, developers, and database administrators, to ensure a smooth migration.",
+        "Communicate technical details and progress to stakeholders, ensuring everyone is informed and aligned.",
+        "Ensure that the migration process and the migrated applications comply with industry standards and best practices."
+      ]
+    },
+    {
+      "role": "Consultant",
+      "company": "Atos Syntel",
+      "start_date": "27th Aug 2021",
+      "end_date": "1st Sep 2023",
+      "responsibilities": [
+        "Designing, developing, testing, troubleshooting and debugging of applications.",
+        "Managing smooth implementation and testing of application.",
+        "Providing post-implementation, application maintenance and enhancement support to the client with regard to the product /software application.",
+        "Cooperating and communicating with other team members for efficient management work.",
+        "Delivering and implementing the projects as per scheduled milestones.",
+        "Actively participating in daily status meetings with Client and onsite.",
+        "Involved in Production support activities."
+      ]
+    },
+    {
+      "role": "Senior Mainframe Developer",
+      "company": "Future Focus InfoTech – Client TCS",
+      "start_date": "19th Oct 2020",
+      "end_date": "17th Aug 2021",
+      "responsibilities": [
+        "Invoke resolution and restart procedures in case of failures in the batch jobs.",
+        "Almost troubleshooting 100 jobs in daily basis using OPCA & CA11.",
+        "Validating the severity classification's of problem from Sev-1 to Sev-4.",
+        "Late job analysis and Modifying Predecessors, successors, time conditions accordingly.",
+        "Monitoring the jobs in SDSF, changing the service class, Priority of the jobs.",
+        "Fixing ABENDS like JCL ERROR, Time-out Error, etc.",
+        "Given solutions to the bugs, implemented and supported after installation by providing detailed test results to the business for approval in L3 Production support."
+      ]
+    },
+    {
+      "role": "Associate Consultant",
+      "company": "Polaris Financial Technology Ltd",
+      "start_date": "15th Mar 2010",
+      "end_date": "11th Oct 2019",
+      "responsibilities": [
+        "Analyzing the Requirements Specification (RS).",
+        "Involved in Impact analysis and Key field analysis",
+        "Creation of rules for the expansion of the Tables and Key Fields and generation of renovated sources using SEEC AM.",
+        "Generation of test cases using SEEC AM, verifying test cases and tests the renovated sources for bugs.",
+        "Preparing Unit test plan and Unit testing.",
+        "Preparation of test result documents for system testing with all the potential test conditions tested.",
+        "Involved in peer reviews documentation."
+      ]
+    }
+  ],
+  "skills": [
+    "PROJECT MANAGEMENT",
+    "SOFTWARE DEVELOPMENT",
+    "Mainframe",
+    "MVS/ESA",
+    "Windows 2011",
+    "OS/390",
+    "IBM PC",
+    "Z/OS",
+    "VS COBOL II",
+    "JCL",
+    "DB2",
+    "CICS",
+    "TSO/ISPF",
+    "INTERTEST",
+    "CHANGEMAN",
+    "QMF",
+    "SPUFI",
+    "SDSF",
+    "FILEAID",
+    "SEEC",
+    "Application manager",
+    "MQ series",
+    "Easytrieve",
+    "File manager",
+    "CA workstation",
+    "Endevor",
+    "VSAM",
+    "COBOL",
+    "VSAM",
+    "DB2",
+    "CICS",
+    "Change man",
+    "Intertest",
+    "File Manager",
+    "ServiceNow",
+    "XML"
+  ],
+  "profile_summary": "CHANDRAKALA.P MOBILE: 7299071005, 9894324536 E-Mail: chadiv1987@gmail.com Seeking assignments in PROJECT MANAGEMENT & SOFTWARE DEVELOPMENT with a growth-oriented organization.\nAN OVERVIEW ●​ Technically Sophisticated Professional with 13.1 years of experience in Software Developing and Programming in Mainframe environment.\nOperating Systems :​MVS/ESA and Windows 2011 Hardware :​OS/390, IBM PC and Z/OS Languages :​VS COBOL II and JCL Database :​DB2​ OLTP ​ ​ :CICS​ Tools :​TSO/ISPF, INTERTEST, CHANGEMAN, QMF, SPUFI, SDSF, FILEAID and SEEC - Application manager, MQ series, Easytrieve, File manager, CA workstation, Endevor.\nAccess Method :​VSAM ORGANIZATIONAL SCAN Company Designation Period Experience Mphasis Delivery Module Lead 6th Sep 2024- Till Now 7 Months Atos Syntel Consultant 27th Aug 2021 – 1st Sep 2023 2 Years 6 Days Future Focus InfoTech – Client TCS Senior Mainframe Developer 19th Oct 2020 – 17th Aug 2021 10 Months Polaris Financial Technology Ltd Associate Consultant 15th Mar 2010 – 11th Oct 2019 9 Years 7 Months PROJECT OVERVIEW Title: Fiserv OPTIS Modernization Project # 1 Project Name​ ​ ​ : Relearn -Monetary Transactions Technologies Used​ ​ : COBOL, JCL, VSAM, DB2, CICS ​ ​ ​ ​ Change man, Intertest and File Manager, ServiceNow Role : Team Member Period ​​ : Sep 2024- Till Now Project Description:\nOptis is a flagship product from Fiserv and serves a large number of Financial Institutions and ~1.4B credit card users. The current platform is ~50 years old built on Mainframe technologies (Cobol, Assembler, JCL, VSAM and DB2). The current platform has high tech-debt, high implementation timelines making new client implementations and feature enhancements expensive."
+}

@@ -5,6 +5,7 @@ from chunker import keyword_chunk
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 from dotenv import load_dotenv
+from sklearn.metrics.pairwise import cosine_similarity
 import os
 import numpy as np
 
@@ -41,10 +42,10 @@ class JDRequest(BaseModel):
     required_skills: List[str] = []
 
 # === Cosine Similarity Helper ===
-def cosine_similarity(a, b):
-    a = np.array(a)
-    b = np.array(b)
-    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+#def cosine_similarity(a, b):
+#    a = np.array(a)
+#    b = np.array(b)
+#    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 # === Main Query Endpoint ===
 @router.post("/query_match")
@@ -89,7 +90,8 @@ def match_job_description(request: JDRequest):
                     "section": payload.get("section", ""),
                     "text": payload.get("text", ""),
                     "role": payload.get("role"),
-                    "company": payload.get("company")
+                    "company": payload.get("company"),
+                    "payload": payload
                 })
 
     print(f"✅ Total CVs matched: {len(matches_by_cv)}")
@@ -153,6 +155,68 @@ def match_job_description(request: JDRequest):
             "final_score": round(final_score, 4)
         })
 
-    # Sort and return top matches
+    # Sort matches
     results.sort(key=lambda r: r["final_score"], reverse=True)
-    return results[:15]
+
+    # Collect top N detailed payloads
+    top_results = []
+    for (cv_id, cv_title), matches in matches_by_cv.items():
+        if len(top_results) >= 10:
+            break
+
+        # Get a representative chunk (with metadata)
+        for m in matches:
+            payload = m.get("payload", {})
+            if payload:
+                # Try getting summary, fallback to text, or default message
+                full_summary = payload.get("summary") or payload.get("text") or "No content available"
+
+                # Embed job description once
+                jd_embedding = EMBED_MODEL.encode(request.job_description)
+
+                # Sentence tokenization
+                import nltk
+                nltk.download("punkt", quiet=True)
+                from nltk.tokenize import sent_tokenize
+                try:
+                    nltk.data.find("tokenizers/punkt")
+                except LookupError:
+                    nltk.download("punkt")
+
+                summary_sentences = sent_tokenize(full_summary)
+
+                # Fallback: if tokenization fails (e.g. no punctuation), use full_summary as one sentence
+                if not summary_sentences:
+                    summary_sentences = [full_summary]
+
+                # Embed and compute similarity
+                sentence_embeddings = EMBED_MODEL.encode(summary_sentences)
+                if len(sentence_embeddings) == 0:
+                    return {"match_result": [], "reason": "Could not generate sentence embeddings."}
+
+                sentence_embeddings = EMBED_MODEL.encode(summary_sentences)
+                if len(sentence_embeddings) == 0:
+                    return {"match_result": [], "reason": "Could not generate sentence embeddings."}
+                # Compute similarity
+                similarities = cosine_similarity([jd_embedding], sentence_embeddings)[0]  # Shape: [n_sentences]
+
+                # Select top 3 most relevant sentences
+                top_indices = similarities.argsort()[-3:][::-1]
+                matched_sentences = [summary_sentences[i] for i in top_indices]
+                refined_summary = " ".join(matched_sentences)
+
+                top_results.append({
+                    "cv_id": cv_id,
+                    "name": payload.get("name", "Unnamed"),
+                    "email": payload.get("email", ""),
+                    "title": payload.get("title", ""),
+                    "phone_number": payload.get("phone_number", "Not Provided"),
+                    "linkedin": payload.get("linkedin", "Not Provided"),
+                    "location": payload.get("location", ""),
+                    "summary": refined_summary,
+                    "skills": payload.get("skills", []),
+                    "matchScore": next((r["final_score"] for r in results if r["cv_id"] == cv_id), 0),
+                })
+                break
+
+    return top_results

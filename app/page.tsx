@@ -26,29 +26,7 @@ export default function CVSemanticSearch() {
   const [searchQuery, setSearchQuery] = useState("")
   const [searchResults, setSearchResults] = useState<SearchResult[]>([])
   const [isSearching, setIsSearching] = useState(false)
-  
-  useEffect(() => {
-  const fetchCVs = async () => {
-    try {
-      const res = await fetch("http://localhost:8000/get_all_cvs")
-      const data = await res.json()
-      const formatted = data.map((cv: any, index: number) => ({
-        cv_id: cv.cv_id,
-        name: cv.name || "Unknown",
-        job_title: cv.job_title || "No title listed",
-        email: cv.email || "Email not provided",
-        phone_number: cv.phone_number || "Phone not provided",
-        linkedin: cv.linkedin || "LinkedIn not available",
-        profile_summary: cv.profile_summary || "No summary available.",
-      }))
-      setSearchResults(formatted)      
-    } catch (err) {
-      console.error("Error fetching CVs:", err)
-    }
-  }
-
-  fetchCVs()
-}, [])
+  const [loading, setLoading] = useState(false)
 
 const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
   const file = event.target.files?.[0];
@@ -93,44 +71,48 @@ const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
 };
 
 const handleSearch = async () => {
-  if (!searchQuery.trim()) return;
+  if (!searchQuery.trim()) {
+    setSearchResults([]); // or show a message like "Please enter a query"
+    return;
+  }
 
-  setIsSearching(true);
+  setLoading(true);
+  setIsSearching(true); // ✅ track search button state
 
   try {
-    const response = await fetch("http://localhost:8000/query_match", {
+    const res = await fetch("http://localhost:8000/query_match", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ job_description: searchQuery }),
+      body: JSON.stringify({
+        job_description: searchQuery,
+        required_skills: [], // Add actual skills if needed
+      }),
     });
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch candidates.");
-    }
+    const data = await res.json();
 
-    const data = await response.json();
-    console.log("🎯 Received search results:", data);
+    console.log("Backend response:", data);
 
-    // Normalize data from backend to match expected frontend format
     const formattedResults = data.map((candidate: any, index: number) => ({
-      id: index + 1,
+      cv_id: candidate.cv_id,
       name: candidate.name || "Unknown",
       title: candidate.title || "Unknown Title",
-      location: candidate.location || "Remote",
-      experience: candidate.experience || "N/A",
-      skills: candidate.skills || [],
-      matchScore: Math.round(candidate.match_score * 100) || 0,
+      email: candidate.email || "Not Provided",
+      phone_number: candidate.phone_number || "Not Provided",
+      linkedin: candidate.linkedin || "Not Provided",
       summary: candidate.summary || "No summary available.",
+      matchScore: Math.round((candidate.matchScore || 0) * 100), // 💡 multiply by 100
       avatar: "/placeholder.svg",
     }));
 
     setSearchResults(formattedResults);
-  } catch (error) {
-    console.error("❌ Search failed:", error);
-    alert("An error occurred during search.");
+  } catch (err) {
+    console.error("Error fetching search results:", err);
+    setSearchResults([]);
   } finally {
+    setLoading(false);
     setIsSearching(false);
   }
 };
@@ -188,9 +170,25 @@ const handleSearch = async () => {
                 <h2 className="text-2xl font-semibold text-slate-900">
                   Search Results ({searchResults.length})
                 </h2>
+
                 {searchResults.map((candidate) => (
-                  <Card key={candidate.cv_id} className="hover:shadow-lg transition-shadow">
+                  <Card key={candidate.cv_id} className="hover:shadow-lg transition-shadow relative">
                     <CardContent className="p-6">
+                      
+                      {/* 🟢 Match Score Badge */}
+                      <div
+                        className={`absolute top-4 right-4 px-2 py-1 rounded text-xs font-medium
+                          ${candidate.matchScore >= 80
+                            ? 'bg-green-200 text-green-800'
+                            : candidate.matchScore >= 50
+                              ? 'bg-yellow-200 text-yellow-800'
+                              : 'bg-red-200 text-red-800'}
+                        `}
+                      >
+                        {candidate.matchScore}%
+                      </div>
+
+                      {/* 👤 Name, Title & Avatar */}
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-4">
                           <Avatar className="h-12 w-12">
@@ -207,15 +205,16 @@ const handleSearch = async () => {
                               {candidate.name}
                             </h3>
                             <p className="text-sm text-slate-600">
-                              {candidate.job_title || "No title listed"}
+                              {candidate.title || candidate.job_title || "No title listed"}
                             </p>
                           </div>
                         </div>
                       </div>
 
+                      {/* 📞 Contact Info */}
                       <div className="text-sm text-slate-700 space-y-1 mb-4">
                         <p><strong>Email:</strong> {candidate.email || "Not provided"}</p>
-                        <p><strong>Phone:</strong> {candidate.phone_number || "Not provided"}</p>
+                        <p><strong>Phone:</strong> {candidate.phone || candidate.phone_number || "Not provided"}</p>
                         <p><strong>LinkedIn:</strong> {candidate.linkedin ? (
                           <a
                             href={candidate.linkedin}
@@ -228,18 +227,20 @@ const handleSearch = async () => {
                         ) : "Not available"}</p>
                       </div>
 
-                      {candidate.profile_summary && (
-                        <p className="text-sm text-slate-700 mb-2">
-                          {candidate.profile_summary.length > 500
-                            ? candidate.profile_summary.slice(0, 500) + "..."
-                            : candidate.profile_summary}
+                      {/* 📄 Summary */}
+                      {candidate.summary || candidate.profile_summary ? (
+                        <p className="text-sm text-slate-700 mb-2 whitespace-pre-line">
+                          {(candidate.summary || candidate.profile_summary).length > 500
+                            ? (candidate.summary || candidate.profile_summary).slice(0, 500) + "..."
+                            : candidate.summary || candidate.profile_summary}
                         </p>
-                      )}
+                      ) : null}
                     </CardContent>
                   </Card>
                 ))}
               </div>
             )}
+
 
           </TabsContent>
 

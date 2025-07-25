@@ -1,0 +1,136 @@
+{
+  "name": "AILEEN GRACE SIMAN",
+  "email": "aileen.s.siman@gmail.com",
+  "phone_number": "+639176562765",
+  "linkedin": null,
+  "job_title": "Backend .Net Developer",
+  "education": [
+    {
+      "degree": "Bachelor of Science, Major in Computer Science",
+      "school": "Central Colleges of the Philippines, Quezon City, Philippines",
+      "date": null
+    }
+  ],
+  "experience": [
+    {
+      "role": "Backend .Net Developer",
+      "company": "Strada",
+      "start_date": "August 2024",
+      "end_date": "January 2025",
+      "responsibilities": [
+        "Developed API endpoints and implemented unit and integration tests.",
+        "Build and enhanced features for data dictionary tools and security filters.",
+        "Collaborated with backbone, QA and front-end teams for seamless integration.",
+        "Deployed features and bug fixes in development and test environments.",
+        "Investigated and resolved bugs in core modules."
+      ]
+    },
+    {
+      "role": "Software Engineer III",
+      "company": "Aprimo",
+      "start_date": "March 2022",
+      "end_date": "July 2024",
+      "responsibilities": [
+        "Developed and maintained enterprise DAM applications.",
+        "Actively engaged in maintaining and supporting sustainable software solutions.",
+        "Collaborated with front-end developers (React) to develop APIs for seamless integration.",
+        "Created unit and integration tests to ensure code reliability.",
+        "Served as the team's technical lead, providing guidance and support on system technical details."
+      ]
+    },
+    {
+      "role": "Squadron Lead / Team Lead",
+      "company": "24/7 International Corp.",
+      "start_date": "August 2019",
+      "end_date": "March 2022",
+      "responsibilities": [
+        "Led developer onboarding into client projects.",
+        "Assisted team members in resolving technical challenges and impediments.",
+        "Provided regular team status updates to SLH and account managers.",
+        "Contributed to account planning and sales strategies."
+      ]
+    },
+    {
+      "role": "Senior .NET Developer",
+      "company": "24/7 International Corp.",
+      "start_date": "December 2014",
+      "end_date": "March 2022",
+      "responsibilities": [
+        "Maintained and supported a legacy application and related components used by UL laboratories across multiple locations.",
+        "Developed and maintained EDI XML generation, Unity extension tools and Cloud Center suite application.",
+        "Maintained Client Portal and Symphony application then migrated the Testing service line portal from Silverlight to Angular and ASP.Net core.",
+        "Assisted in resolving production issues related to data, configurations, and reports.",
+        "Addressed security vulnerabilities and TLS 1.2 for older applications."
+      ]
+    },
+    {
+      "role": "IT Business Solution Analyst",
+      "company": "VeriFone",
+      "start_date": "March 2012",
+      "end_date": "January 31, 2014",
+      "responsibilities": [
+        "Developed and maintained CMS Agent and customer websites for job allocation and merchant support.",
+        "Supported and enhanced Demand Net Change (DNC) Tool for automated daily report extraction.",
+        "Supported and maintained S&OP Boardwalk (BW) Tool used for sales and revenue reporting.",
+        "Managed daily production integration and scheduled jobs.",
+        "Handle IT support inquiries, including user accounts, reports, bug fixes and database issues."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Hypercom Asia Pte Ltd.",
+      "start_date": "December 2009",
+      "end_date": "February 2012",
+      "responsibilities": [
+        "Developed modules and maintained Call Management System (CMS) for job allocation, inventory, and support services.",
+        "Provided IT support for customer and internal user requests, including reports and bug fixes.",
+        "Assisted team members in resolving assigned incidents and technical issues."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "ACS Technologies Limited",
+      "start_date": "May 2006",
+      "end_date": "November 2009",
+      "responsibilities": [
+        "Led multiple SDK development projects.",
+        "Developed security application and key management system modules.",
+        "Developed and maintained sample code for contact and contactless smart cards in various programming languages.",
+        "Developed and maintained smart card reader software tools and utilities in .NET.",
+        "Performed unit and system integration testing for Software Development Kit (SDK) components and handle technical support inquiries."
+      ]
+    }
+  ],
+  "skills": [
+    "Software development",
+    "N-tier .NET applications",
+    "API development",
+    "enterprise application maintenance",
+    "Agile software development",
+    "C#",
+    ".NET Framework",
+    ".NET Core",
+    "ASP.Net",
+    "VB .NET",
+    "Visual Basic 6.0",
+    "Visual C++",
+    "Delphi",
+    "SQL Server",
+    "Azure SQL",
+    "ADO.Net",
+    "REST API",
+    "ElasticSearch",
+    "Docker Desktop",
+    "WPF (MVVM)",
+    "WCF",
+    "Azure DevOps",
+    "Azure OpenAI",
+    "Git",
+    "TFS",
+    "xUnit",
+    "NUnit",
+    "MSTest",
+    "Unit & Integration Testing"
+  ],
+  "profile_summary": "AILEEN GRACE SIMAN 29 Cabasaan St. South Signal Village, Taguig (+63) 917-656-2765 aileen.s.siman@gmail.com PROFESSIONAL SUMMARY Software Engineer with over 15 years of experience in software development, specializing in designing and maintaining N-tier .NET applications. Proficient in API development and enterprise application maintenance.\nSQL Server, Azure SQL, ADO.Net •\nxUnit, NUnit, MSTest (Unit & Integration Testing) PROFESSIONAL EXPERIENCE Backend .Net Developer Strada, August 2024 – January 2025 •\nSoftware Engineer III Aprimo, March 2022 – July 2024 •\nCollaborated with front-end developers (React) to develop APIs for seamless integration."
+}

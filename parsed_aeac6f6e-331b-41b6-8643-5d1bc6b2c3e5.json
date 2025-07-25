@@ -1,0 +1,123 @@
+{
+  "name": "IVAN LEONG FUH WING",
+  "email": "ivanleong2000@gmail.com",
+  "phone_number": "+673 888 3378 / +60 14 6721928",
+  "linkedin": null,
+  "job_title": "Contract Analyst",
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "school": "Murdoch University, Australia",
+      "date": null
+    },
+    {
+      "degree": "Advanced Diploma in Information Systems",
+      "school": "Alexander College, Australia",
+      "date": null
+    },
+    {
+      "degree": "Cambridge O-Level",
+      "school": "Chung Hua Middle School, Brunei",
+      "date": null
+    }
+  ],
+  "experience": [
+    {
+      "role": "Contract Analyst (OCTG)",
+      "company": "Brunei Shell Petroleum Sdn Bhd",
+      "start_date": "2017",
+      "end_date": "2021",
+      "responsibilities": [
+        "Developed strategic sourcing and contract execution plans for OCTG and wells installation services.",
+        "Ensured alignment with BSP procurement policies and Shell global standards.",
+        "Reduced operational delays by improving contract clarity and stakeholder engagement.",
+        "Enhanced supply chain audit readiness through compliance-focused documentation."
+      ]
+    },
+    {
+      "role": "Service Master Custodian / IT Focal Point (OMNICOM / ITFP / HSEFP / RMFP)",
+      "company": "Brunei Shell Petroleum Sdn Bhd",
+      "start_date": "2009",
+      "end_date": "2017",
+      "responsibilities": [
+        "Managed SAP and Omnicom systems, ensuring data integrity and accurate spend reporting.",
+        "Built and maintained custom LiveLink workflows for vendor registration, document review, and approvals.",
+        "Acted as LiveLink & departmental web custodian, ensuring smooth digital operations.",
+        "Led initiatives in digitizing approvals and IT support for the department."
+      ]
+    },
+    {
+      "role": "Software Engineer / Project Engineer",
+      "company": "Folec Communication Sdn Bhd",
+      "start_date": "2008",
+      "end_date": "2009",
+      "responsibilities": [
+        "Managed Telekom Brunei's customer and fraud systems, ensuring reliable daily operations.",
+        "Spearheaded the deployment of ePORT system at Brunei Port, leading stakeholder engagement and UAT.",
+        "Drafted technical documentation and user guides for training and support."
+      ]
+    },
+    {
+      "role": "Assistant Database Administrator",
+      "company": "Royal Brunei Airlines (RBA)",
+      "start_date": "2003",
+      "end_date": "2008",
+      "responsibilities": [
+        "Administered Oracle databases supporting flight operations, scheduling, and finance systems.",
+        "Executed major system upgrades with minimal downtime, including Oracle Financials and RAS.",
+        "Performed backups, tuning, and system health checks, ensuring 24/7 accessibility."
+      ]
+    },
+    {
+      "role": "System Migration Engineer",
+      "company": "SCS IT (Contractor for Brunei Shell)",
+      "start_date": "2002",
+      "end_date": "2003",
+      "responsibilities": [
+        "Migrated legacy systems and restored backup data for BSP's infrastructure.",
+        "Conducted user training and post-migration support, ensuring smooth transitions."
+      ]
+    },
+    {
+      "role": "Network Engineer",
+      "company": "Falah Tek Sdn Bhd",
+      "start_date": "2001",
+      "end_date": "2002",
+      "responsibilities": [
+        "Maintained ATM network infrastructure at University of Brunei Darussalam.",
+        "Diagnosed and resolved network issues; developed the company website using Dreamweaver and PhotoImpact."
+      ]
+    }
+  ],
+  "skills": [
+    "Contract Management",
+    "Strategy development",
+    "negotiation",
+    "compliance",
+    "auditing",
+    "IT Infrastructure",
+    "Database admin",
+    "Oracle",
+    "SQL Server",
+    "system migration",
+    "network support",
+    "Project Leadership",
+    "Scope definition",
+    "UAT",
+    "stakeholder coordination",
+    "rollout",
+    "Systems & Tools",
+    "SAP",
+    "Oracle",
+    "LiveLink",
+    "Omnicom",
+    "UNIX",
+    "Windows",
+    "Citrix MetaFrame",
+    "Data Reporting",
+    "Spend analysis",
+    "documentation control",
+    "system performance monitoring"
+  ],
+  "profile_summary": "IVAN LEONG FUH WING +673 888 3378 / +60 14 6721928 | ivanleong2000@gmail.com Lot 3858, Spg 284, Jalan Singa Menteri, Kuala Belait KA1931, Brunei Darussalam PROFESSIONAL SUMMARY Versatile professional with over 15 years of experience in contract analysis, IT infrastructure, and project engineering, across oil & gas, telecommunications, and aviation sectors. Proven track record in optimizing supply chains, streamlining vendor workflows, and managing multi- million-dollar contracts that led to 15–20% cost savings.\nSoftware Engineer / Project Engineer Folec Communication Sdn Bhd 2008 – 2009 •\nSystem Migration Engineer SCS IT (Contractor for Brunei Shell) 2002 – 2003 •\nNetwork Engineer Falah Tek Sdn Bhd 2001 – 2002 •\nIT Infrastructure: Database admin (Oracle, SQL Server), system migration, network support •"
+}
